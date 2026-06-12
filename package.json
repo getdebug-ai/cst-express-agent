@@ -1,0 +1,34 @@
+{
+  "name": "cst-express-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentDesk — Express + Anthropic tool-calling agent. Also a CodeSecBench Tier C SAST target.",
+  "homepage": "https://github.com/getdebug-ai/cst-express-agent",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "bench": {
+    "tier": "C",
+    "category": "ai-app-security",
+    "truth": "https://github.com/getdebug-ai/codesecbench-truth",
+    "truthFile": "targets/cst-express-agent.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "express": "^4.21.1",
+    "marked": "^14.1.3",
+    "postgres": "^3.4.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.16.11",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}
